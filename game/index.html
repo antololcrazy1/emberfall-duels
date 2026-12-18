@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Emberfall Duels — a card battler</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4c4 10 14 14 14 26a14 14 0 1 1-28 0c0-6 3-10 6-14 1 4 3 6 6 7-1-7 0-13 2-19z' fill='%23ff7a3c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="table" aria-label="Emberfall Duels card table">
+  <div id="felt"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBERFALL <span>DUELS</span></div>
+    <div id="turn-banner">Your turn</div>
+    <div id="score-strip">
+      <span id="round-label">Round 1</span>
+      <span class="score-dot"></span>
+      <span id="deck-label">Deck 24 · Foe 24</span>
+    </div>
+  </header>
+
+  <section id="foe-row" class="hero-row">
+    <div id="foe-hero" class="hero foe" role="button" aria-label="Enemy hero"></div>
+    <div id="foe-hand" class="foe-hand" aria-label="Enemy hand"></div>
+    <div class="mana foe-mana" id="foe-mana"></div>
+  </section>
+
+  <section id="foe-board" class="board" aria-label="Enemy board"></section>
+  <div id="midline"><span id="phase-label">Play cards, then strike</span></div>
+  <section id="my-board" class="board" aria-label="Your board"></section>
+
+  <section id="my-row" class="hero-row">
+    <div id="my-hero" class="hero mine" role="button" aria-label="Your hero"></div>
+    <div class="mana my-mana" id="my-mana"></div>
+    <button id="end-turn" type="button">END TURN<span>press E</span></button>
+  </section>
+
+  <section id="hand" aria-label="Your hand"></section>
+  <aside id="log" aria-live="polite"></aside>
+  <div id="floaters" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-art"></div>
+      <h1 id="overlay-title">EMBERFALL DUELS</h1>
+      <p id="overlay-sub">Command ember, tide, root and shadow. Break the rival duelist before your own flame goes out.</p>
+      <div id="overlay-rules">
+        <div><b>◆ Mana</b><span>Grows every round. Spend it on cards.</span></div>
+        <div><b>🛡 Guard</b><span>Must be attacked first.</span></div>
+        <div><b>⚡ Swift</b><span>Attacks the turn it lands.</span></div>
+        <div><b>✦ Spark</b><span>Zaps a foe when played.</span></div>
+      </div>
+      <button id="overlay-btn" type="button">START DUEL</button>
+      <p id="overlay-hint">Click a card to play it · click a glowing ally, then a target · E ends turn</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
